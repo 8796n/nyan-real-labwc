@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="nyan_window_position_v1">
+  <copyright>
+    SPDX-License-Identifier: MIT
+    Copyright (C) 2026 8796n &lt;info@8796.jp&gt;
+  </copyright>
+  <interface name="nyan_window_position_manager_v1" version="1">
+    <description summary="read-only compositor window positions">
+      Optional labwc integration for Spatial Wall. Available only when the
+      compositor starts with LABWC_NYAN_WINDOW_POSITION=1. Each request takes
+      one coherent snapshot of mapped, non-minimized windows. Coordinates are
+      compositor logical pixels, in the same space as output management.
+      No titles, document names, pixels, input or window-control requests are
+      exposed. Application identifiers and client PIDs identify audio owners.
+    </description>
+    <request name="destroy" type="destructor"/>
+    <request name="snapshot">
+      <arg name="snapshot" type="new_id" interface="nyan_window_position_snapshot_v1"/>
+    </request>
+  </interface>
+  <interface name="nyan_window_position_snapshot_v1" version="1">
+    <description summary="one bounded window catalogue">
+      At most 256 window events, followed by done. Consumers replace the whole
+      old catalogue on done, including when empty. A truncated catalogue must
+      not be treated as a complete list. A failed connection invalidates it.
+    </description>
+    <event name="window">
+      <arg name="pid" type="uint"/>
+      <arg name="app_id" type="string"/>
+      <arg name="x" type="int"/>
+      <arg name="y" type="int"/>
+      <arg name="width" type="int"/>
+      <arg name="height" type="int"/>
+      <arg name="active" type="uint"/>
+    </event>
+    <event name="done" type="destructor">
+      <arg name="truncated" type="uint"/>
+    </event>
+  </interface>
+</protocol>

@@ -1,0 +1,15 @@
+--- a/src/server.c
++++ b/src/server.c
+@@ -77,0 +78 @@
++#include "window-position.h"
+@@ -791,0 +793,2 @@
++	nyan_window_position_init();
++
+--- a/src/meson.build
++++ b/src/meson.build
+@@ -32,0 +33 @@
++  'window-position.c',
+--- a/protocols/meson.build
++++ b/protocols/meson.build
+@@ -16,0 +17 @@
++	'nyan-window-position-v1.xml',
