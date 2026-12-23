@@ -1,7 +1,7 @@
 # nyan-real-labwc
 
 A small patch for labwc, the Raspberry Pi OS desktop compositor, that lets a program read where each window is.
-Audio Wall in [nyan Real / Spatial Wall](https://github.com/8796n/nyan-real-support) uses it to play sound from the position of the window.
+Audio Wall in [nyan Real / Spatial Wall](https://support.nyanreal.jp/spatial-wall/en/) uses it to play sound from the position of the window.
 
 日本語: [README.md](README.md)
 

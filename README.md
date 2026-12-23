@@ -1,7 +1,7 @@
 # nyan-real-labwc
 
 Raspberry Pi OS のデスクトップ（labwc）に、「どの窓がどこにあるか」を読み取るための小さな機能を足すパッチです。
-[nyan Real / Spatial Wall](https://github.com/8796n/nyan-real-support) の Audio Wall が、音を窓の位置から鳴らすために使います。
+[nyan Real / Spatial Wall](https://support.nyanreal.jp/spatial-wall/) の Audio Wall が、音を窓の位置から鳴らすために使います。
 
 English: [README.en.md](README.en.md)
 
